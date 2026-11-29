@@ -1,0 +1,52 @@
+ROB RUN - EAC emulator V2 - local patch
+=======================================
+
+Problem
+-------
+At the end of every match / hub session the game logged:
+
+  [EOS] There is an exception during RemoveNotification.
+  System.InvalidOperationException: Sequence contains more than one matching element
+    at Epic.OnlineServices.Utils.EosUtils.RemoveNotification(...)
+    at Game.Battle.AntiCheat.AntiCheatBattleUpdater.EndSession()
+
+Cause
+-----
+The proxy DLL answers several different EOS "AddNotify..." calls with the
+same fake notification id: 0xDEADBEEF. The game registers at least two of
+them (EOS_Connect_AddNotifyAuthExpiration and
+EOS_AntiCheatClient_AddNotifyMessageToServer). The EOS C# wrapper looks the
+notification up with Enumerable.Single(), finds two entries with the same
+id, and throws. EndSession is interrupted and the old callback is never
+removed, so the problem repeats after every match.
+
+Patch
+-----
+Two 5-byte immediates in EOSSDK-Win64-Shipping.dll were changed:
+
+  file offset 0x31228  (EOS_Connect_AddNotifyAuthExpiration)
+       B8 EF BE AD DE  ->  B8 E1 BE AD DE   (0xDEADBEEF -> 0xDEADBEE1)
+
+  file offset 0x3155B  (EOS_AntiCheatClient_AddNotifyMessageToServer)
+       B8 EF BE AD DE  ->  B8 E2 BE AD DE   (0xDEADBEEF -> 0xDEADBEE2)
+
+Every notification now has its own id, so RemoveNotification finds exactly
+one entry and EndSession completes normally.
+
+Verified live on 29/11/2026: EndSession ran at 11:46:56 and the exception
+did not appear (it appeared on every previous session).
+
+Files
+-----
+EOSSDK-Win64-Shipping.dll        patched proxy (installed by FixAndPlay)
+EOSSDK-Win64-Shipping.orig.dll   untouched V2 proxy (rollback copy)
+
+SHA256
+------
+original V2 proxy : 9F8B9029AF836857BEC77D2DB56DBC536C0BD41F4177CA1CF5B4863C958F29D7
+patched proxy     : 7E34C5E030C2A8C0946B9252BC3FD2CE3E6F1D841F3C4D23F2755C9BCB1C5E20
+
+Rollback
+--------
+Copy EOSSDK-Win64-Shipping.orig.dll over EOSSDK-Win64-Shipping.dll, put the
+original hash back in Play.ps1 and FixAndPlay.ps1, then run FIX-AND-PLAY.bat.

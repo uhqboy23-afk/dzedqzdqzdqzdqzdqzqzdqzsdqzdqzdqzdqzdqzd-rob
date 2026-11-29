@@ -1,0 +1,24 @@
+﻿[11:46:19] watchdog started
+[11:46:23] region EU (prod-game-eu-0-battle-g1-gcore-48.rob-run.kefir.games.)
+[11:47:00] region EU (prod-game-eu-0-shooter-g1-gcore-47.rob-run.kefir.games.)
+[12:02:05] game closed, watchdog stops
+[12:04:08] watchdog started
+[12:04:58] watchdog started
+[12:05:40] restart (EACServer died)
+[12:05:44] region unknown (prod-game-center-11.rob-run.kefir.games.)
+[12:05:44] region EU (prod-game-eu-0-meta-g1-gcore-81.rob-run.kefir.games.)
+[12:05:44] region ping 22 ms
+[12:05:44] region ping 23 ms
+[12:05:56] region unknown (prod-game-center-11.rob-run.kefir.games.)
+[12:06:14] region EU (prod-game-eu-0-meta-g1-gcore-81.rob-run.kefir.games.)
+[12:06:14] region ping 24 ms
+[12:06:27] region EU (prod-game-eu-0-region)
+[12:06:27] region ping 23 ms
+[12:07:19] region EU (prod-game-eu-0-shooter-g1-ext-gcore-55.rob-run.kefir.games.)
+[12:09:01] restart (EACServer died)
+[12:09:05] region unknown (prod-game-center-11.rob-run.kefir.games.)
+[12:09:05] region EU (prod-game-eu-0-meta-g1-gcore-81.rob-run.kefir.games.)
+[12:09:05] region ping 24 ms
+[12:09:05] region EU (prod-game-eu-0-region)
+[12:09:05] region ping 23 ms
+[12:09:05] region EU (prod-game-eu-0-shooter-g1-ext-gcore-55.rob-run.kefir.games.)
